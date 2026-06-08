@@ -1,15 +1,21 @@
 package co.edu.unicartagena.eventos;
 
 import co.edu.unicartagena.eventos.arbol.ArbolEventos;
+import co.edu.unicartagena.eventos.grafo.GrafoEventos;
 
 public class Main {
 
     public static void main(String[] args) {
+        ejecutarDemostracionArbol();
+        ejecutarDemostracionGrafo();
+    }
 
+    private static void ejecutarDemostracionArbol() {
         ArbolEventos arbolEventos = new ArbolEventos();
 
+        System.out.println("");
         System.out.println("SISTEMA DE GESTIÓN DE EVENTOS - IMPLEMENTACIÓN CON ÁRBOL");
-        System.out.println("---------------------------------------------------------");
+        System.out.println("");
 
         arbolEventos.crearEventoPrincipal(
                 "E001",
@@ -72,5 +78,55 @@ public class Main {
 
         System.out.println();
         arbolEventos.mostrarJerarquia();
+    }
+
+    private static void ejecutarDemostracionGrafo() {
+        GrafoEventos grafoEventos = new GrafoEventos();
+
+        System.out.println();
+        System.out.println("");
+        System.out.println("SISTEMA DE GESTIÓN DE EVENTOS - IMPLEMENTACIÓN CON GRAFO");
+        System.out.println("");
+
+        grafoEventos.crearElemento("P001", "Neider Lizcano", "Participante");
+        grafoEventos.crearElemento("P002", "Valentina Lizcano", "Participante");
+        grafoEventos.crearElemento("P003", "Carlos Pérez", "Participante");
+
+        grafoEventos.crearElemento("EV001", "Conferencia de Java", "Evento");
+        grafoEventos.crearElemento("EV002", "Torneo de Fútbol", "Evento");
+        grafoEventos.crearElemento("EV003", "Charla de Ciberseguridad", "Evento");
+
+        grafoEventos.agregarRelacion("P001", "EV001");
+        grafoEventos.agregarRelacion("P001", "EV002");
+        grafoEventos.agregarRelacion("P002", "EV001");
+        grafoEventos.agregarRelacion("P003", "EV002");
+        grafoEventos.agregarRelacion("EV001", "EV003");
+
+        System.out.println();
+        grafoEventos.mostrarRelaciones();
+
+        System.out.println();
+        grafoEventos.consultarElemento("P001");
+
+        System.out.println();
+        grafoEventos.actualizarElemento("P003", "Carlos Ramírez", "Participante Invitado");
+
+        System.out.println();
+        grafoEventos.consultarElemento("P003");
+
+        System.out.println();
+        grafoEventos.recorridoBFS("P001");
+
+        System.out.println();
+        grafoEventos.recorridoDFS("P001");
+
+        System.out.println();
+        grafoEventos.eliminarRelacion("P001", "EV002");
+
+        System.out.println();
+        grafoEventos.eliminarElemento("EV003");
+
+        System.out.println();
+        grafoEventos.mostrarRelaciones();
     }
 }
